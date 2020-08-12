@@ -36,6 +36,12 @@ We have data about the coordinates, area, and population of each Borough in each
 ### Venue data
 Further, foursquare location data service was used to extract up to 100 venues for each Borough within a 500 kms radius. Looking at 100 venues would give a good estimate of what kind of neighbourhood it is. We used this information to look for most common venues in each Borough as a bar graph. There are around 224 unique venue categories in London and 179 in Paris. While the most common venues in central London Boroughs varied between cafes/coffee shops, pubs, juice bars or hotels, the most common venues in Boroughs among the central or major areas of Paris were mostly French and Italian restaurants and hotels.
 
+In order to explore the venue data in a more detailed way and further use it for predictive modeling analysis, we proceed as follows:
+
+-- Create a data-frame with pandas one hot encoding for the venue categories.
+-- Obtain the mean each one-hot encoded venue category using pandas groupby on the Borough column.
+Transpose the data-frame at step 2 and arrange in descending order.
+
 Each of the venue category was then transformed into a pandas dataframe through one-hot encoding procedure.
 
 ### Inferential statistical testing -
