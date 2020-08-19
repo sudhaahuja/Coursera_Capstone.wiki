@@ -26,29 +26,67 @@ In addition, we took advantage of Foursquare API location data to extract venue 
 
 ### Data Preparation
 
-Relevant data was extracted from tables from the respective Wikipedia pages using BeautifulSoup and requests packages. After analysing the data provided by the Wiki tables, I decided to clean the tables before storing them in pandas data frames. The London Wiki returned two tables, with the second table adding information about the 'City of London' neighbourhood. I merged the two tables into one pandas data frame. For cleaning of data obtained from London Wiki, I separated the coordinates column into two separate columns for latitude and longitude, dropped the redundant columns from the table, and stored the population and area data in the proper format. The same cleaning was also performed for the Paris data table. However, the information from the Paris Wiki did not provide coordinate information in the tables, so I extracted this information from the respective Wiki's of each Borough and read it from a csv file into the Paris data frame, which is provided along with the notebook. This concluded the data cleaning and preparation step.
+Relevant data was extracted from tables from the respective Wikipedia pages using BeautifulSoup and requests packages. After analysing the data provided by the Wiki tables, I decided to clean the tables before storing them in pandas data frames. The London Wiki returned two tables, with the second table adding information about the 'City of London' neighbourhood. I merged the two tables into one pandas data frame. For cleaning of data obtained from London Wiki, I separated the coordinates column into two separate columns for latitude and longitude, dropped the redundant columns from the table, and stored the population and area data in the proper format. The same cleaning was also performed for the Paris data table. However, the information from the Paris Wiki did not provide coordinate information in the tables, so I extracted this information from the respective Wiki's of each Borough and read it from a csv file into the Paris data frame, which is provided along with the notebook. Section of the data frames for London and Paris can be seen in Tables 1a and 1b, respectively. This concluded the data cleaning and preparation step.
+
+<img width="582" alt="Screenshot 2020-08-19 at 15 52 51" src="https://user-images.githubusercontent.com/4660887/90647995-45c87600-e239-11ea-8873-3623d69fa622.png">
+
+Table 1a: London Data Frame
+
+<img width="676" alt="Screenshot 2020-08-19 at 15 53 05" src="https://user-images.githubusercontent.com/4660887/90648009-48c36680-e239-11ea-8139-400a732d7c7a.png">
+
+Table 1b: Paris Data Frame 
 
 ## Exploratory Data Analysis 
 ### City data 
 
-The extracted data provides us with information about the coordinates, area, and population of each Borough in the respective cities. One can use this information to visualise a map of the city rating each Borough according to its population density, where the population density is calculated simply as the population per unit area (in square kms). The 'geocoder' and the 'folium map' libraries were used to get the central coordinates for the cities and visualise them on a geographical map with an appropriate zoom. The respective boroughs for each city were then marked according to the population density of the borough. The higher the density, the bigger the radius of the marker. This is one way to visualise and compare the Boroughs based on their respective population densities.
+The extracted data provides us with information about the coordinates, area, and population of each Borough in the respective cities. One can use this information to visualise a map of the city rating each Borough according to its population density, where the population density is calculated simply as the population per unit area (in square kms). The 'geocoder' and the 'folium map' libraries were used to get the central coordinates for the cities and visualise them on a geographical map with an appropriate zoom. The respective boroughs for each city were then marked according to the population density of the borough. The higher the density, the bigger the radius of the marker. This is one way to visualise and compare the Boroughs based on their respective population densities. The respective density marked maps can be seen in Figure 1a and 1b for the cities of London and Paris, respectively.
+
+<img width="975" alt="Screenshot 2020-08-19 at 15 54 30" src="https://user-images.githubusercontent.com/4660887/90648483-dbfc9c00-e239-11ea-81bd-de46969990e4.png">
+
+Figure 1a: Map of London
+
+<img width="968" alt="Screenshot 2020-08-19 at 15 54 39" src="https://user-images.githubusercontent.com/4660887/90648494-def78c80-e239-11ea-849c-bf50250c2700.png">
+
+Figure 1b: Map of Paris
  
 ### Venue data
-Further, foursquare location data services were used to extract up to 100 venues for each Borough within a 500 m radius. Looking at 100 venues gave a good estimate of what kind of neighbourhood it is. We used this information to look for most common venues in some of the central London and central Paris boroughs as a bar graph. In total, there are around 224 unique venue categories in London and 179 in Paris. While the most common venues in central London varied between cafes/coffee shops, pubs, juice bars or hotels, the most common venues in Boroughs among the central or major areas of Paris were mostly French and Italian restaurants and hotels.
+Further, foursquare location data services were used to extract up to 100 venues for each Borough within a 1000 m radius. Looking at 100 venues gave a good estimate of what kind of neighbourhood it is. In total, there are around 219 unique venue categories in London and 180 in Paris. We used this information to look at the most common venues in some of the central London and central Paris boroughs as frequency bar graphs (Figure 2). While the most common venues in central London varied between cafes/coffee shops, pubs, juice bars or hotels, the most common venues in Boroughs among the central or major areas of Paris were mostly French restaurants, Italian restaurants and hotels.
 
-In order to explore the venue data in a more sophisticated way and further use it for predictive modelling analysis, we arranged the foursquare venue data into pandas data frame as follows:
+<img width="987" alt="Screenshot 2020-08-19 at 15 55 03" src="https://user-images.githubusercontent.com/4660887/90652257-2849db00-e23e-11ea-8186-3ede5a2430d0.png">
+<img width="976" alt="Screenshot 2020-08-19 at 15 55 11" src="https://user-images.githubusercontent.com/4660887/90652300-37308d80-e23e-11ea-891a-5287675dad2f.png">
+<img width="966" alt="Screenshot 2020-08-19 at 15 55 21" src="https://user-images.githubusercontent.com/4660887/90652315-3b5cab00-e23e-11ea-852e-4870c2f6dd56.png">
+<img width="987" alt="Screenshot 2020-08-19 at 15 55 28" src="https://user-images.githubusercontent.com/4660887/90652325-3dbf0500-e23e-11ea-8843-dcedacee91e0.png">
 
--- First, create a data-frame with pandas one hot encoding for each of the venue categories.
--- Obtain the mean of each one-hot encoded venue category using pandas groupby on the Borough column.
--- Use the venue category mean to obtain a venue based data frame for each city giving the ten most common venues for each Borough
+Figure 2: Venue based frequency charts for few boroughs of inner London and Paris. 
 
-The information provided the most common venue data was then used to categorise the Boroughs into similar and separate categories (clusters).
+In order to explore the venue data in a more comprehensive way and further use it for clustering analysis, we arranged the foursquare venue data into pandas data frames (Table 3) using the following steps:
+
+- First, create a data-frame with pandas one hot encoding for each of the venue categories.
+- Obtain the mean of each one-hot encoded venue category using pandas 'groupby' method on the 'Borough' column.
+- Use the venue category mean to obtain a venue based data frame for each city giving the ten most common venues for each Borough.
+
+<img width="1128" alt="Screenshot 2020-08-19 at 15 55 59" src="https://user-images.githubusercontent.com/4660887/90652738-b02fe500-e23e-11ea-9136-fe95f4472fe5.png">
+<img width="1138" alt="Screenshot 2020-08-19 at 15 56 11" src="https://user-images.githubusercontent.com/4660887/90652751-b32ad580-e23e-11ea-9b3d-15ec7e8e6945.png">
+
+Table 3: Section of venue category data frame produced using one hot encoding and pandas groupby method for London and Paris, respectively.
+
+The information providing the most common venue data was then used to categorise the Boroughs into similar and separate categories (clusters).
 
 ## Machine Learning Analysis
 
-Finally, I try to use the K-Means clustering algorithm to categorise the boroughs into similar clusters based on the similarities provided by the venue categories in each Borough. Upon some investigation into the number of clusters (K) to be used, I decided to categorise London into 6 set of Borough clusters and Paris into 2 set of clusters. I tried to determine an effective number of clusters using the elbow method for London boroughs and saw a small kink around K = 6. This calculates the within-Cluster-Sum of Squared Errors (WSS) for different values of k and one can choose the value of k for which WSS becomes first starts to diminish and can be seen as an elbow in the WSS-versus-k plot. Although the kink is not showing an elbow feature but I decided to proceed with this value for this analysis. However for the Paris data, no kink can be explicitly seen so I tried to look into the Silhouette score of the clustering for each value of K. The silhouette value measures how similar a point is to its own cluster (cohesion) compared to other clusters (separation). It would be useful to look into other ways to optimise k in the future for such studies.
- 
-## Discussion of Results/ Results and Discussion 
+Finally, I performed a clustering analysis using the 'k-Means' algorithm in order to categorise similar boroughs into clusters based on the similarities provided by the venue categories in each Borough. Upon some investigation into the number of clusters (k) to be used, I decided to categorise London into 6 set of Borough clusters and Paris into 2 set of clusters. I tried to determine the effective number of clusters (k) using the elbow method for London boroughs and saw a small kink around k = 6 (Figure 3). Elbow method uses the within-Cluster-Sum of Squared Errors (WSS) for different values of k and one can choose the value of k for which WSS becomes first starts to diminish and can be seen as an elbow in the WSS-versus-k plot. Although the kink is not showing an explicit elbow feature but I decided to proceed with this value for this analysis. 
+
+<img width="458" alt="Screenshot 2020-08-19 at 15 56 22" src="https://user-images.githubusercontent.com/4660887/90652763-b756f300-e23e-11ea-93ec-cba4088fc398.png">
+
+Figure 3: Elbow method for determining k for k-means clustering for London data.
+
+However for the Paris data, no kink can be explicitly seen (Figure 4 left plot) so I tried to look into the Silhouette score (Figure 4 right plot) of the clustering for each value of k. I decided to to use a value of k = 2 which gives the highest Silhouette score. The silhouette value measures how similar a point is to its own cluster (cohesion) compared to other clusters (separation). It would be useful to perform a detailed analysis to optimise k in the future for such studies.
+
+<img width="861" alt="Screenshot 2020-08-19 at 16 06 58" src="https://user-images.githubusercontent.com/4660887/90653397-6a275100-e23f-11ea-8df7-53821cc146ff.png">
+
+Figure 4: Elbow method and silhouette value for determining k for k-means clustering for Paris data.
+
+## Discussion of Results 
 
 In order to solve the business problem at hand, I considered 33 boroughs in London and 16 in Paris. Although all of these boroughs is unique, some of them are more similar in terms of the kind of amenities they offer. I decided to do a clustering analysis to find those similar neighbourhoods. One thing to note is that the data extracted from the London Wiki also gives information about boroughs in inner and outer London and thus takes the suburb area into account. While the data provided by the Paris Wiki, only gives information about the districts inside inner Paris and not including any information about the large area of suburbs surrounding Paris where a decent fraction of the population is spread. Thus, the analysis performed here would need more information to compare the cities on an equal footing. 
 
@@ -56,9 +94,24 @@ One of the inferences we can draw from the explanatory analysis is that most of 
 
 Further, digging deeper inside those dense boroughs of London and Paris one can find further insights into their characteristics. Initial exploration of the venue data from Foursquare revealed that coffee shops, cafes, pubs and juice bars are the most common venues in five main boroughs in inner London. French restaurants, Italian restaurants, and hotels were the most common venues seen in five main boroughs of inner Paris.
 
-Machine learning analysis of the venue based data revealed most of the boroughs of London can be grouped into one cluster as the most common venues in such boroughs were always coffee shops, cafes, pubs, hotels or restaurants followed by some kind of clothing, convenience stores or pharmacies. Another main cluster is seen with two boroughs grouped together as the most common venues among them is a light rail station and airport. Paris was categorised into two separate clusters where the first cluster saw higher number of Italian restaurants, hotels, and cafes. Variations of other cuisine restaurants, bars, bistros, clothing stores or supermarkets were seen categorising the second cluster in Paris. The observations for Paris mentioned here are keeping aside the fact that the most common venue in both the clusters was obviously a French restaurant. 
+Machine learning analysis of the venue based data revealed most of the boroughs of London can be grouped into one cluster as the most common venues in such boroughs were always coffee shops, cafes, pubs, hotels or restaurants followed by some kind of clothing, convenience stores or pharmacies. Another main cluster is seen with two boroughs grouped together as the most common venues among them is a light rail station and airport. Paris was categorised into two separate clusters where the first cluster saw higher number of Italian restaurants, hotels, and cafes. Variations of other cuisine restaurants, bars, bistros, clothing stores or supermarkets were seen categorising the second cluster in Paris. The observations for Paris mentioned here are keeping aside the fact that the most common venue in both the clusters was obviously a French restaurant. Final results for the categorised data frame showing the respective cluster-labels (column) and the corresponding map summary of the all the clusters formed can be seen in Figure 5a and 5b for London and Paris, respectively.
 
-The most common type of venues in either of the cities are mostly restaurants, cafes, hotels, pubs/bars, clothing stores or parks. This in a way highlights that how similar both the cities are in terms of services being offered.  One can use the venue data to compare the cities is a more comprehensive way where one can also explore different levels of spatial aggregation, namely grids, neighbourhoods, and the city as a whole. Some of the questions one can further analyse could be a) which city has the highest number of each amenity (bars, restaurants, parks, universities, etc.), or b) how are the venue categories distributed inside a neighbourhood, i.e., is the neighbourhood more of residential or commercial one. The level of spatial aggregation can be an important factor when characterising a city in terms of its venues.
+<img width="1120" alt="Screenshot 2020-08-19 at 15 56 43" src="https://user-images.githubusercontent.com/4660887/90654516-c179f100-e240-11ea-9735-d1e310640e5b.png">
+<img width="1121" alt="Screenshot 2020-08-19 at 15 57 14" src="https://user-images.githubusercontent.com/4660887/90654526-c343b480-e240-11ea-935d-4de6145175ee.png">
+
+Figure 5a: Results from analysis of London data.
+
+<img width="1137" alt="Screenshot 2020-08-19 at 16 09 11" src="https://user-images.githubusercontent.com/4660887/90654559-cccd1c80-e240-11ea-966e-8e4d1cf121b6.png">
+<img width="1124" alt="Screenshot 2020-08-19 at 16 09 24" src="https://user-images.githubusercontent.com/4660887/90654571-cf2f7680-e240-11ea-8ce7-7d381685bf4e.png">
+
+Figure 5b: Results from analysis of Paris data.
+
+The most common type of venues in either of the cities are mostly restaurants, cafes, hotels, pubs/bars, clothing stores or parks. This in a way highlights that how similar both the cities are in terms of services being offered.  One can use the venue data to compare the cities is a more comprehensive way where one can also explore different levels of spatial aggregation, namely grids, neighbourhoods, and the city as a whole. Some of the questions one can further analyse could be 
+
+a) which city has the highest number of each amenity (bars, restaurants, parks, universities, etc.), or 
+b) how are the venue categories distributed inside a neighbourhood, i.e., is the neighbourhood more of residential or commercial one.
+
+The level of spatial aggregation can be an important factor when characterising a city in terms of its venues.
 
 ## Conclusion 
 
